@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Free Weekly Workshop: How to Speak English Confidently | Every Sunday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #818cf8;
+      --primary-dark: #3730a3;
+      --secondary: #0ea5e9;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --bg: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(226, 232, 240, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: clip;
+      position: relative;
+    }
+
+    /* Animated Ambient Background Blobs */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 15% 15%, #eef2ff 0%, #f8fafc 45%, #f0f9ff 100%);
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      animation: drift 18s infinite alternate ease-in-out;
+      will-change: transform;
+    }
+
+    .blob-1 {
+      width: clamp(260px, 40vw, 480px);
+      height: clamp(260px, 40vw, 480px);
+      background: linear-gradient(135deg, #c7d2fe, #bae6fd);
+      top: -100px;
+      left: -80px;
+    }
+
+    .blob-2 {
+      width: clamp(240px, 35vw, 420px);
+      height: clamp(240px, 35vw, 420px);
+      background: linear-gradient(135deg, #fde68a, #fbcfe8);
+      top: 35%;
+      right: -100px;
+      animation-delay: -5s;
+      animation-duration: 22s;
+    }
+
+    .blob-3 {
+      width: clamp(280px, 42vw, 500px);
+      height: clamp(280px, 42vw, 500px);
+      background: linear-gradient(135deg, #bbf7d0, #bae6fd);
+      bottom: -120px;
+      left: 15%;
+      animation-delay: -10s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate3d(30px, 25px, 0) scale(1.06) rotate(8deg); }
+      100% { transform: translate3d(-25px, 40px, 0) scale(0.96) rotate(-6deg); }
+    }
+
+    /* Floating Background Alphabet Particles */
+    .floating-letters {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .letter-particle {
+      position: absolute;
+      font-weight: 800;
+      color: rgba(79, 70, 229, 0.055);
+      user-select: none;
+      animation: floatLetter 12s infinite ease-in-out;
+    }
+
+    @keyframes floatLetter {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-24px) rotate(10deg); }
+    }
+
+    /* Desktop & Mobile Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 3.5vw, 2rem) clamp(4.5rem, 6vw, 5rem);
+    }
+
+    /* Top Nav Pill */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 1.15rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin-bottom: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+      animation: slideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: clamp(0.9rem, 2vw, 1.02rem);
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--success);
+      animation: ping 1.8s infinite ease-out;
+    }
+
+    @keyframes ping {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    .nav-cta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      background: #eef2ff;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Hero Section with Responsive Split */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: center;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid #ffffff;
+      border-radius: clamp(22px, 3.5vw, 32px);
+      padding: clamp(1.75rem, 4.5vw, 3.5rem);
+      box-shadow: 0 20px 50px rgba(79, 70, 229, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03);
+      margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: clamp(0.74rem, 1.5vw, 0.82rem);
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.1rem;
+      border: 1px solid rgba(79, 70, 229, 0.15);
+      animation: fadeUp 0.7s ease-out both;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.7s ease-out 0.1s both;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+      color: var(--text-muted);
+      margin-bottom: 1.85rem;
+      max-width: 560px;
+      animation: fadeUp 0.7s ease-out 0.2s both;
+    }
+
+    /* Primary Animated Button */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeUp 0.7s ease-out 0.3s both;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 52px;
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      color: #ffffff;
+      font-size: clamp(0.98rem, 1.8vw, 1.06rem);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.95rem 1.95rem;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.32);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      animation: shine 4s infinite ease-in-out;
+    }
+
+    @keyframes shine {
+      0%, 65% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(79, 70, 229, 0.42);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn svg {
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .btn:hover svg {
+      transform: translateX(4px);
+    }
+
+    .seats-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Hero SVG Illustration Animations */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeUp 0.9s ease-out 0.2s both;
+    }
+
+    .hero-svg {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .anim-float-slow { animation: floatY 5s ease-in-out infinite; }
+    .anim-float-delayed { animation: floatY 6s ease-in-out 1.5s infinite; }
+    .anim-float-fast { animation: floatY 4s ease-in-out 0.7s infinite; }
+
+    .anim-pulse-ring {
+      transform-origin: 215px 155px;
+      animation: pulseRing 3s ease-out infinite;
+    }
+
+    .anim-pulse-ring-2 {
+      transform-origin: 215px 155px;
+      animation: pulseRing 3s ease-out 1.5s infinite;
+    }
+
+    .anim-wave-hand {
+      transform-origin: 120px 210px;
+      animation: waveHand 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      50% { transform: rotate(-5deg); }
+      75% { transform: rotate(8deg); }
+    }
+
+    /* Event Info Strip - Responsive 4 -> 2 -> 1 Grid */
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(0.75rem, 2vw, 1.15rem);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #ffffff;
+      border-radius: 18px;
+      padding: clamp(1rem, 2vw, 1.35rem);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(79, 70, 229, 0.1);
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .info-card small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .info-card strong {
+      font-size: clamp(0.92rem, 1.5vw, 1.02rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      display: block;
+    }
+
+    /* Section Headings */
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 1.6vw, 1.06rem);
+    }
+
+    /* 4-Card Illustrated Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(1rem, 2.5vw, 1.5rem);
+      margin-bottom: clamp(2.75rem, 5vw, 4rem);
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid #ffffff;
+      border-radius: 22px;
+      padding: clamp(1.4rem, 3vw, 2.1rem);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.04);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(79, 70, 229, 0.12);
+    }
+
+    .feature-illustration {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.15rem;
+      transition: transform 0.35s ease;
+    }
+
+    .feature-card:hover .feature-illustration {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .feature-card h3 {
+      font-size: clamp(1.1rem, 2vw, 1.26rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Agenda / Table of Contents List */
+    .agenda-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .agenda-item {
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(1rem, 2vw, 1.25rem);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .agenda-item:hover {
+      background: #ffffff;
+      transform: translateX(4px);
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08);
+    }
+
+    .agenda-time {
+      min-width: 68px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .agenda-body small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .agenda-body strong {
+      display: block;
+      font-size: clamp(0.96rem, 1.6vw, 1.05rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .agenda-body p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Before vs After Transformation Section */
+    .journey-section {
+      background: var(--card-bg);
+      border: 1px solid #ffffff;
+      border-radius: clamp(22px, 3vw, 28px);
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      margin-bottom: clamp(2.75rem, 5vw, 4rem);
+      box-shadow: 0 15px 40px rgba(15, 23, 42, 0.05);
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: clamp(1rem, 2.5vw, 1.5rem);
+      align-items: center;
+      margin-top: 1.75rem;
+    }
+
+    .journey-box {
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      border-radius: 18px;
+      height: 100%;
+    }
+
+    .journey-before {
+      background: #fef2f2;
+      border: 1px dashed #fca5a5;
+    }
+
+    .journey-after {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+    }
+
+    .journey-box h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .journey-box ul {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .journey-arrow {
+      display: flex;
+      justify-content: center;
+      animation: bounceRight 1.8s infinite ease-in-out;
+    }
+
+    @keyframes bounceRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(7px); }
+    }
+
+    /* Final Animated CTA Card */
+    .final-cta {
+      position: relative;
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: clamp(22px, 3.5vw, 30px);
+      padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.35rem, 4vw, 2.5rem);
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(79, 70, 229, 0.28);
+    }
+
+    .cta-rings {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.2;
+      width: 100%;
+      height: 100%;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(1.6rem, 3.4vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-cta p {
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+      color: #e0e7ff;
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-white:hover {
+      background: #f8fafc;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.25rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 0 0.5rem;
+    }
+
+    /* Sticky Bottom Mobile Action Bar (Hidden on Desktop) */
+    .mobile-sticky-bar {
+      display: none;
+    }
+
+    /* Scroll Reveal Utility Classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       TABLET BREAKPOINT (<= 920px)
+       ========================================= */
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-group {
+        justify-content: center;
+      }
+
+      .hero-svg {
+        max-width: 330px;
+      }
+
+      .info-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .journey-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .journey-arrow {
+        transform: rotate(90deg);
+        animation: none;
+        padding: 0.25rem 0;
+      }
+    }
+
+    /* =========================================
+       MOBILE PHONE BREAKPOINT (<= 640px)
+       ========================================= */
+    @media (max-width: 640px) {
+      .container {
+        padding-bottom: 6.25rem;
+      }
+
+      .floating-letters {
+        display: none;
+      }
+
+      .hero-svg {
+        max-width: 280px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .agenda-item {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      /* Thumb-friendly Sticky Bottom CTA on Mobile */
+      .mobile-sticky-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+        padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+        box-shadow: 0 -8px 25px rgba(15, 23, 42, 0.08);
+        transform: translateY(100%);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .mobile-sticky-bar.active {
+        transform: translateY(0);
+      }
+
+      .sticky-info {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sticky-info span {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--success);
+        text-transform: uppercase;
+      }
+
+      .sticky-info strong {
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: var(--text-main);
+      }
+
+      .sticky-btn {
+        background: linear-gradient(135deg, var(--primary), #4338ca);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 0.7rem 1.25rem;
+        border-radius: 12px;
+        white-space: nowrap;
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+      }
+    }
+
+    /* Reduce motion accessibility support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Ambient Background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Subtle Floating Typography Particles (Desktop/Tablet) -->
+  <div class="floating-letters" aria-hidden="true">
+    <span class="letter-particle" style="top: 12%; left: 6%; font-size: 4rem;">A</span>
+    <span class="letter-particle" style="top: 28%; right: 8%; font-size: 3.5rem; animation-delay: 2s;">“Hello”</span>
+    <span class="letter-particle" style="top: 62%; left: 4%; font-size: 3rem; animation-delay: 4s;">Speak</span>
+    <span class="letter-particle" style="top: 78%; right: 7%; font-size: 4.5rem; animation-delay: 1s;">?</span>
+  </div>
+
+  <div class="container">
+    <!-- Top Floating Bar -->
+    <nav class="top-bar">
+      <div class="brand">
+        <span class="live-dot"></span>
+        <span>English Fluency Live</span>
+      </div>
+      <!-- REPLACE GOOGLE FORM LINK -->
+      <a href="https://forms.gle/PDzxhJKvBhGum8Uj6" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Register Free &rarr;
+      </a>
+    </nav>
+
+    <!-- Hero Section with Custom Animated Illustration -->
+    <header class="hero" id="hero-section">
+      <div class="hero-content">
+        <span class="badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          100% Free Weekly Live Workshop
+        </span>
+        <h1>How to <span class="gradient-text">Speak English</span> Fluently &amp; Confidently</h1>
+        <p class="subtitle">
+          Break free from grammar anxiety and mental translation. Join our interactive live workshop <strong>Every Sunday</strong> and discover how to speak naturally from day one.
+        </p>
+
+        <div class="btn-group">
+          <!-- REPLACE GOOGLE FORM LINK -->
+          <a href="https://forms.gle/PDzxhJKvBhGum8Uj6" target="_blank" rel="noopener noreferrer" class="btn">
+            <span>Reserve This Sunday's Free Seat</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <span class="seats-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            Limited interactive seats
+          </span>
+        </div>
+      </div>
+
+      <!-- High-Level Custom Vector Illustration -->
+      <div class="hero-visual">
+        <svg class="hero-svg" viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated illustration of confident English communication">
+          <defs>
+            <linearGradient id="gradPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4f46e5"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+            <linearGradient id="gradWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#f97316"/>
+            </linearGradient>
+            <linearGradient id="gradMint" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#4f46e5" flood-opacity="0.16"/>
+            </filter>
+          </defs>
+
+          <!-- Background Decorative Circle -->
+          <circle cx="215" cy="195" r="145" fill="#eef2ff"/>
+          <circle cx="215" cy="195" r="112" stroke="#c7d2fe" stroke-width="2" stroke-dasharray="8 8"/>
+
+          <!-- Pulsing Soundwave Rings -->
+          <circle class="anim-pulse-ring" cx="215" cy="155" r="52" stroke="#818cf8" stroke-width="2.5"/>
+          <circle class="anim-pulse-ring-2" cx="215" cy="155" r="52" stroke="#38bdf8" stroke-width="2"/>
+
+          <!-- Character Illustration -->
+          <g class="anim-float-slow">
+            <path d="M135 315C135 268 170 245 215 245C260 245 295 268 295 315H135Z" fill="url(#gradPrimary)"/>
+            <path d="M192 247L215 275L238 247" fill="#ffffff"/>
+            <rect x="201" y="212" width="28" height="38" rx="12" fill="#fdba74"/>
+            <rect x="173" y="122" width="84" height="98" rx="42" fill="#fed7aa"/>
+            <path d="M170 162C170 124 192 104 222 106C250 108 264 128 260 156C252 138 234 134 212 136C190 138 178 148 170 162Z" fill="#1e1b4b"/>
+            <circle cx="198" cy="166" r="4.5" fill="#1e1b4b"/>
+            <circle cx="232" cy="166" r="4.5" fill="#1e1b4b"/>
+            <path d="M202 186C208 195 222 195 228 186" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
+            <g class="anim-wave-hand">
+              <rect x="106" y="195" width="28" height="36" rx="14" fill="#fed7aa"/>
+              <path d="M112 198V184M120 196V180M128 198V185" stroke="#fed7aa" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- Floating Speech Bubble 1 -->
+          <g class="anim-float-fast" filter="url(#softShadow)">
+            <rect x="24" y="54" width="166" height="58" rx="18" fill="#ffffff"/>
+            <path d="M72 112L84 126L94 112H72Z" fill="#ffffff"/>
+            <circle cx="52" cy="83" r="14" fill="url(#gradMint)"/>
+            <path d="M46 83L50 87L58 79" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="76" y="80" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13">“Let’s talk!”</text>
+            <text x="76" y="96" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="11">Zero hesitation</text>
+          </g>
+
+          <!-- Floating Speech Bubble 2 -->
+          <g class="anim-float-delayed" filter="url(#softShadow)">
+            <rect x="244" y="68" width="154" height="56" rx="18" fill="url(#gradPrimary)"/>
+            <path d="M276 124L266 138L292 124H276Z" fill="#4f46e5"/>
+            <rect x="266" y="90" width="5" height="14" rx="2.5" fill="#ffffff"/>
+            <rect x="276" y="82" width="5" height="28" rx="2.5" fill="#38bdf8"/>
+            <rect x="286" y="86" width="5" height="20" rx="2.5" fill="#ffffff"/>
+            <rect x="296" y="79" width="5" height="34" rx="2.5" fill="#fde047"/>
+            <rect x="306" y="88" width="5" height="16" rx="2.5" fill="#ffffff"/>
+            <text x="322" y="93" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12">Fluent</text>
+            <text x="322" y="108" fill="#c7d2fe" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="10">100% Natural</text>
+          </g>
+
+          <!-- Floating Badge 3: Every Sunday Pill -->
+          <g class="anim-float-fast" filter="url(#softShadow)">
+            <rect x="234" y="252" width="166" height="54" rx="16" fill="#ffffff"/>
+            <rect x="246" y="264" width="32" height="30" rx="9" fill="url(#gradWarm)"/>
+            <text x="262" y="284" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">SUN</text>
+            <text x="286" y="277" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12.5">Every Sunday</text>
+            <text x="286" y="292" fill="#10b981" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11">Free Entry</text>
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Event Key Details Strip -->
+    <div class="info-strip reveal">
+      <div class="info-card">
+        <div class="info-icon" style="background: #eef2ff; color: #4f46e5;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <div>
+          <small>Schedule</small>
+          <strong>Every Sunday</strong>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon" style="background: #e0f2fe; color: #0284c7;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div>
+          <small>Time</small>
+          <strong>7:00 PM – 8:30 PM</strong>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon" style="background: #fef3c7; color: #d97706;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+          </svg>
+        </div>
+        <div>
+          <small>Format</small>
+          <strong>Live Online Session</strong>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon" style="background: #d1fae5; color: #059669;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </div>
+        <div>
+          <small>Fee</small>
+          <strong>100% Free</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Illustrated Modules Section -->
+    <section>
+      <div class="section-header reveal">
+        <h2>What You Will Master in 30 Minutes</h2>
+        <p>No boring textbook rules—just practical, high-impact speaking habits you can apply immediately.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-illustration" style="background: linear-gradient(135deg, #eef2ff, #c7d2fe);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/>
+              <line x1="9" y1="21" x2="15" y2="21"/>
+            </svg>
+          </div>
+          <h3>1. Think Directly in English</h3>
+          <p>Eliminate the slow mental habit of translating from your mother tongue so your sentences flow naturally at conversation speed.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-illustration" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M8 10h8"/><path d="M8 14h5"/>
+            </svg>
+          </div>
+          <h3>2. Plug-and-Play Sentence Frames</h3>
+          <p>Learn versatile speaking templates for workplace meetings, job interviews, and casual small talk—even when your mind goes blank.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-illustration" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>3. Overcome Fear of Mistakes</h3>
+          <p>Build unshakeable speaking confidence using simple recovery techniques whenever you forget a word mid-sentence.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-illustration" style="background: linear-gradient(135deg, #d1fae5, #a7f3d0);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+            </svg>
+          </div>
+          <h3>4. Live Guided Speaking Practice</h3>
+          <p>Practice speaking live in a supportive, judgment-free room with real-time pronunciation and clarity tips.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before vs After Transformation Section -->
+    <section class="journey-section reveal">
+      <div class="section-header" style="margin-bottom: 1rem;">
+        <h2>Your Speaking Transformation</h2>
+        <p>See how your mindset shifts after attending our Sunday session.</p>
+      </div>
+
+      <div class="journey-grid">
+        <div class="journey-box journey-before">
+          <h4>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            Before the Workshop
+          </h4>
+          <ul>
+            <li>• Freezing up when asked an unexpected question</li>
+            <li>• Worrying constantly about perfect grammar</li>
+            <li>• Translating every word silently before speaking</li>
+          </ul>
+        </div>
+
+        <div class="journey-arrow">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" fill="#eef2ff" stroke="none"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+            <polyline points="12 8 16 12 12 16"/>
+          </svg>
+        </div>
+
+        <div class="journey-box journey-after">
+          <h4>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            After This Sunday
+          </h4>
+          <ul>
+            <li>• Responding smoothly with ready-to-use starters</li>
+            <li>• Focusing on clear communication over perfection</li>
+            <li>• Daily 10-minute solo fluency routine you enjoy</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Google Form Call To Action -->
+    <section class="final-cta reveal">
+      <svg class="cta-rings" viewBox="0 0 800 300" fill="none" preserveAspectRatio="none">
+        <circle cx="100" cy="50" r="180" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="720" cy="260" r="220" stroke="#ffffff" stroke-width="2"/>
+      </svg>
+
+      <h2>Ready to Find Your Voice in English?</h2>
+      <p>Complete our 30-second Google Form to lock in your free spot for <strong>this Sunday's session</strong> and get the joining link delivered straight to you.</p>
+
+      <!-- REPLACE GOOGLE FORM LINK -->
+      <a href="https://forms.gle/PDzxhJKvBhGum8Uj6" target="_blank" rel="noopener noreferrer" class="btn btn-white">
+        <span>Register Free via Google Form</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </a>
+    </section>
+
+    <footer>
+      <p>Free Spoken English Workshop &bull; Every Sunday &bull; Questions? Contact your-email@example.com</p>
+    </footer>
+  </div>
+
+  <!-- Mobile Sticky Bottom CTA Bar -->
+  <div class="mobile-sticky-bar" id="mobileStickyBar">
+    <div class="sticky-info">
+      <span>100% Free &bull; Every Sunday</span>
+      <strong>How to Speak English</strong>
+    </div>
+    <!-- REPLACE GOOGLE FORM LINK -->
+    <a href="https://forms.gle/PDzxhJKvBhGum8Uj6" target="_blank" rel="noopener noreferrer" class="sticky-btn">
+      Join Free &rarr;
+    </a>
+  </div>
+
+  <!-- Scroll Reveal & Sticky Mobile Bar Script -->
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Show mobile sticky CTA once user scrolls past the main hero button
+    const stickyBar = document.getElementById('mobileStickyBar');
+    const heroSection = document.getElementById('hero-section');
+
+    window.addEventListener('scroll', () => {
+      if (!heroSection || !stickyBar) return;
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      if (heroBottom < 80) {
+        stickyBar.classList.add('active');
+      } else {
+        stickyBar.classList.remove('active');
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
